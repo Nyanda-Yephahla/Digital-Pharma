@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Dis-Chem Online | Home</title>
+  <meta name="description" content="Dis-Chem Online: shop vitamins, sports, baby, food, OTC and dispensary products, and book a clinic appointment.">
+
+  <link rel="stylesheet" href="Home.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+<!-- AIR-IT drone icon (reused in the header and the AIR-IT card) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="airitDrone" viewBox="0 0 64 64">
+    <g fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round">
+      <circle cx="11" cy="11" r="8.5"/><circle cx="53" cy="11" r="8.5"/>
+      <circle cx="11" cy="53" r="8.5"/><circle cx="53" cy="53" r="8.5"/>
+      <path d="M24 24 17 17M40 24l7-7M24 40l-7 7M40 40l7 7"/>
+    </g>
+    <rect x="21" y="21" width="22" height="22" rx="7" fill="currentColor"/>
+  </symbol>
+</svg>
+<a class="skip-link" href="#content">Skip to main content</a>
+
+<div id="main">
+
+
+  <header id="topbar">
+
+    <div id="search" role="search">
+      <form id="searchForm" autocomplete="off">
+        <label class="sr-only" for="google">Search products, categories and services</label>
+        <input type="search" name="search" id="google" placeholder="Search"
+               role="combobox" aria-expanded="false" aria-controls="searchResults"
+               aria-autocomplete="list" enterkeyhint="search">
+        <button type="submit" id="searchBtn" aria-label="Search"><i class="fa fa-search" aria-hidden="true"></i></button>
+      </form>
+      <ul id="searchResults" role="listbox" aria-label="Search results" hidden></ul>
+    </div>
+
+    <div id="logo">
+      <a href="Homme.html" aria-label="Dis-Chem Pharmacies home">
+        <img src="DISCHEM.png" id="logoo" alt="Dis-Chem Pharmacies">
+      </a>
+    </div>
+
+    <button type="button" id="book">CLINIC BOOKING</button>
+
+    <div id="userdetails">
+      <a href="AIRIT.html" id="airitLink" title="AIR-IT drone delivery" aria-label="AIR-IT drone delivery">
+        <svg class="airit-icon" aria-hidden="true" focusable="false"><use href="#airitDrone"/></svg>
+      </a>
+      <a href="#" id="cartToggle" title="Open basket" aria-label="Open basket">
+        <i class="fa fa-shopping-cart" aria-hidden="true"></i>
+        <span id="cartCount">0</span>
+      </a>
+      <a href="index.html" id="logoutLink" title="Log out" aria-label="Log out">
+        <i class="fa fa-right-from-bracket" aria-hidden="true"></i>
+      </a>
+      <a href="Home.html" id="homeLink" title="Home" aria-label="Home">
+        <i class="fa fa-home" aria-hidden="true"></i>
+      </a>
+    </div>
+
+  </header>
+
+  <!--  NAVIGATION (dropdowns on desktop, plain menu on phones) -->
+  <nav id="navbar" aria-label="Main navigation">
+    <button type="button" id="navToggle" aria-expanded="false" aria-controls="navList">
+      <i class="fa fa-bars" aria-hidden="true"></i> MENU
+    </button>
+
+    <ul id="navList" class="nav-list">
+      <li class="has-sub">
+        <a href="VITAMINS.html">VITAMINS</a>
+        <ul class="submenu">
+          <li><a href="VITAMINS.html#general">GENERAL</a></li>
+          <li><a href="VITAMINS.html#male">MALE VITS</a></li>
+          <li><a href="VITAMINS.html#female">FEMALE VITS</a></li>
+          <li><a href="VITAMINS.html#probiotics">PROBIOTICS</a></li>
+          <li><a href="VITAMINS.html#prenatal">PRENATAL</a></li>
+        </ul>
+      </li>
+      <li class="has-sub">
+        <a href="SPORTS.html">SPORTS</a>
+        <ul class="submenu">
+          <li><a href="SPORTS.html#proteins">PROTEINS</a></li>
+          <li><a href="SPORTS.html#supplements">SUPPLEMENTS</a></li>
+          <li><a href="SPORTS.html#gears">GEARS</a></li>
+          <li><a href="SPORTS.html#drinks">SPORT DRINKS</a></li>
+        </ul>
+      </li>
+      <li class="has-sub">
+        <a href="BABY.html">BABY</a>
+        <ul class="submenu">
+          <li><a href="BABY.html#food">FOOD</a></li>
+          <li><a href="BABY.html#clothes">CLOTHES</a></li>
+          <li><a href="BABY.html#accessories">ACCESSORIES</a></li>
+          <li><a href="BABY.html#cosmetics">COSMETICS</a></li>
+        </ul>
+      </li>
+      <li><a href="FOOD.html">FOOD</a></li>
+      <li><a href="OTC.html">OTC</a></li>
+      <li><a href="DISPENSARY.html">DISPENSARY</a></li>
+      <li class="no-index"><a href="AIRIT.html" class="nav-airit">AIR-IT<span class="nav-badge">NEW</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- AIR-IT PROMO BANNER -->
+  <section id="airitPromo" aria-label="AIR-IT drone delivery">
+    <a href="AIRIT.html" class="airit-promo-link">
+      <svg class="airit-icon promo-drone" aria-hidden="true" focusable="false"><use href="#airitDrone"/></svg>
+      <div class="promo-text">
+        <span class="promo-tag">NEW</span>
+        <h2>AIR-IT DRONE SERVICE</h2>
+        <p>Your order flown straight to your door. Check your coverage, place your order and track your drone live.</p>
+      </div>
+      <span class="promo-btn">TRY AIR-IT <i class="fa fa-arrow-right" aria-hidden="true"></i></span>
+    </a>
+  </section>
+
+  <!-- COLUMN LAYOUT -->
+  <main id="content" class="layout">
+
+    <!-- Left: rewards banners -->
+    <aside class="col-rewards" aria-label="Rewards">
+      <div id="contents">
+        <img src="rewards.jpg" id="rewards" alt="Stand to win your share of R30 000 in Dis-Chem vouchers with the Better Rewards Vault" loading="lazy">
+      </div>
+      <div id="contentss">
+        <img src="rewardss.jpg" id="rewardss" alt="Better Rewards is coming: save 10% instantly on 140+ of South Africa's most-loved brands" loading="lazy">
+      </div>
+    </aside>
+
+    <!-- Centre: welcome + feature panels -->
+    <div class="col-main">
+
+      <section id="bhodi">
+        <h1>WELCOME TO DISCHEM ONLINE</h1>
+        <p>
+          Dis-Chem is one of South Africa's largest retail pharmacy chains.
+          It was founded in 1978 by pharmacists Ivan Saltzman and Lynette Saltzman,
+          who opened their first pharmacy in Mondeor, Johannesburg.
+          Their vision was to create a discount pharmacy that offered a broader range of health,
+          beauty, and wellness products than traditional pharmacies at the time.
+        </p>
+      </section>
+
+      <section id="slider1" class="slider">
+        <h2>LOOKING FOR SELF MEDICATION?</h2>
+        <a href="OTC.html"><p>Order any schedule 0-2 products</p></a>
+        <img src="acc.jpg" class="slider-img" alt="A pharmacist helping a customer choose a product" loading="lazy">
+      </section>
+
+      <section id="slider2" class="slider">
+        <h2>SHOP FOR YOUR BUNDLE OF JOY</h2>
+        <a href="BABY.html"><p>We offer a wide variety of baby products</p></a>
+        <img src="baby.jpg" class="slider-img" alt="Baby products" loading="lazy">
+      </section>
+
+    </div>
+
+    <!-- Right: rotating hero image -->
+    <aside id="shopping" aria-label="Featured products">
+      <img src="VIT.jpg" id="image" alt="Vitamins and healthy fruit">
+    </aside>
+
+  </main>
+
+  <!--  PROMOTIONS -->
+  <section id="footter" aria-labelledby="promoTitle">
+    <h2 id="promoTitle" class="section-title">PROMOTIONS 25% OFF!!</h2>
+
+    <div class="otc-grid promo-grid">
+
+      <div class="product-card" data-id="promo1" data-name="Centrum Sachets" data-price="280">
+        <div class="product-img"><img src="frag.jpg" alt="Centrum sachets" loading="lazy"></div>
+        <h3>CENTRUM SACHETS</h3>
+        <div class="price">R280.00</div>
+        <div class="qty-row">
+          <button type="button" class="qtyMinus" data-id="promo1" aria-label="Decrease quantity">&minus;</button>
+          <span class="qty-value" id="qty-promo1">1</span>
+          <button type="button" class="qtyPlus" data-id="promo1" aria-label="Increase quantity">+</button>
+        </div>
+        <button type="button" class="addToCartBtn" data-id="promo1">ADD TO BASKET</button>
+      </div>
+
+      <div class="product-card" data-id="promo2" data-name="Kelloggs Coco Pops" data-price="45">
+        <div class="product-img"><img src="condom.jpg" alt="Kelloggs Coco Pops" loading="lazy"></div>
+        <h3>KELLOGGS COCO POPS</h3>
+        <div class="price">R45.00</div>
+        <div class="qty-row">
+          <button type="button" class="qtyMinus" data-id="promo2" aria-label="Decrease quantity">&minus;</button>
+          <span class="qty-value" id="qty-promo2">1</span>
+          <button type="button" class="qtyPlus" data-id="promo2" aria-label="Increase quantity">+</button>
+        </div>
+        <button type="button" class="addToCartBtn" data-id="promo2">ADD TO BASKET</button>
+      </div>
+
+      <div class="product-card" data-id="promo3" data-name="Whey Protein" data-price="450">
+        <div class="product-img"><img src="PRO.jpg" alt="Whey protein" loading="lazy"></div>
+        <h3>WHEY PROTEIN</h3>
+        <div class="price">R450.00</div>
+        <div class="qty-row">
+          <button type="button" class="qtyMinus" data-id="promo3" aria-label="Decrease quantity">&minus;</button>
+          <span class="qty-value" id="qty-promo3">1</span>
+          <button type="button" class="qtyPlus" data-id="promo3" aria-label="Increase quantity">+</button>
+        </div>
+        <button type="button" class="addToCartBtn" data-id="promo3">ADD TO BASKET</button>
+      </div>
+
+      <div class="product-card" data-id="promo4" data-name="Solal Collagen" data-price="399">
+        <div class="product-img"><img src="col.jpg" alt="Solal collagen" loading="lazy"></div>
+        <h3>SOLAL COLLAGEN</h3>
+        <div class="price">R399.00</div>
+        <div class="qty-row">
+          <button type="button" class="qtyMinus" data-id="promo4" aria-label="Decrease quantity">&minus;</button>
+          <span class="qty-value" id="qty-promo4">1</span>
+          <button type="button" class="qtyPlus" data-id="promo4" aria-label="Increase quantity">+</button>
+        </div>
+        <button type="button" class="addToCartBtn" data-id="promo4">ADD TO BASKET</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!--  QUICK SERVICES-->
+  <section id="quicklinks" aria-label="Pharmacy services">
+    <a class="quick-card" href="DISPENSARY.html">
+      <i class="fa fa-prescription-bottle-medical" aria-hidden="true"></i>
+      <h3>Dispensary</h3>
+      <p>Send your script for pharmacist approval.</p>
+    </a>
+    <a class="quick-card" href="OTC.html">
+      <i class="fa fa-pills" aria-hidden="true"></i>
+      <h3>Self medication</h3>
+      <p>Order schedule 0-2 products online.</p>
+    </a>
+    <a class="quick-card airit" href="AIRIT.html">
+      <svg class="airit-icon" aria-hidden="true" focusable="false"><use href="#airitDrone"/></svg>
+      <h3>AIR-IT</h3>
+      <p>Drone delivery: track your order from the sky.</p>
+    </a>
+    <button type="button" class="quick-card" id="quickClinic">
+      <i class="fa fa-user-doctor" aria-hidden="true"></i>
+      <h3>Clinic booking</h3>
+      <p>Vaccinations, screenings and consultations.</p>
+    </button>
+  </section>
+
+  <footer id="siteFooter">
+    <nav aria-label="Footer">
+      <a href="VITAMINS.html">Vitamins</a>
+      <a href="SPORTS.html">Sports</a>
+      <a href="BABY.html">Baby</a>
+      <a href="FOOD.html">Food</a>
+      <a href="OTC.html">OTC</a>
+      <a href="DISPENSARY.html">Dispensary</a>
+      <a href="AIRIT.html">AIR-IT</a>
+    </nav>
+    <p>&copy; <span id="year">2026</span> Dis-Chem Online</p>
+  </footer>
+
+</div>
+
+<!--  CLINIC BOOKING (modal) -->
+<div id="clinicOverlay"></div>
+<div id="clinic" role="dialog" aria-modal="true" aria-labelledby="clinicTitle">
+  <button type="button" class="clinic-close-btn" id="clinicCloseBtn" aria-label="Close booking calendar">
+    <i class="fas fa-times" aria-hidden="true"></i>
+  </button>
+  <h2 id="clinicTitle">BOOK YOUR APPOINTMENT!</h2>
+
+  <div class="clinic-calendar-wrap">
+    <div class="clinic-calendar">
+      <div class="clinic-cal-header">
+        <i class="fas fa-angle-left clinic-prev" id="clinicPrev" role="button" tabindex="0" aria-label="Previous month"></i>
+        <div class="clinic-cal-title" id="clinicMonthYear" aria-live="polite">Month Year</div>
+        <i class="fas fa-angle-right clinic-next" id="clinicNext" role="button" tabindex="0" aria-label="Next month"></i>
+      </div>
+      <div class="clinic-weekdays">
+        <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+      </div>
+      <div class="clinic-days" id="clinicDays"></div>
+      <button type="button" class="clinic-today-btn" id="clinicTodayBtn">Today</button>
+    </div>
+
+    <div class="clinic-booking-panel">
+      <h3 id="clinicSelectedDate">Select a date to book</h3>
+
+      <div class="clinic-slots" id="clinicSlots"></div>
+
+      <form id="clinicBookingForm" class="clinic-booking-form">
+        <input type="text" id="clinicName" placeholder="Full Name" autocomplete="name" required>
+        <input type="tel" id="clinicPhone" placeholder="Phone Number" autocomplete="tel" inputmode="tel" pattern="[0-9+\s()\-]{9,16}" title="Enter a valid phone number" required>
+        <input type="email" id="clinicEmail" placeholder="Email" autocomplete="email" required>
+        <select id="clinicService" required>
+          <option value="">Select Service</option>
+          <option value="General Consultation">General Consultation</option>
+          <option value="Vaccination">Vaccination</option>
+          <option value="Health Screening">Health Screening</option>
+          <option value="Chronic Medication Review">Chronic Medication Review</option>
+        </select>
+        <button type="submit" class="clinic-book-btn" id="clinicBookBtn" disabled>Confirm Booking</button>
+      </form>
+
+      <div class="clinic-confirmation" id="clinicConfirmation" role="status" aria-live="polite"></div>
+      <div class="clinic-my-bookings" id="clinicMyBookings"></div>
+    </div>
+  </div>
+</div>
+
+<!--  CART DRAWER (shared with OTC.html & DISPENSARY.html via localStorage)  -->
+<div id="cartOverlay"></div>
+<aside id="cartDrawer" aria-label="Shopping basket" aria-hidden="true">
+  <div id="cartHeader">
+    <h2>YOUR BASKET</h2>
+    <button type="button" id="closeCart" aria-label="Close basket"><i class="fa fa-times" aria-hidden="true"></i></button>
+  </div>
+  <div id="cartItems"><!-- injected --></div>
+  <div id="cartFooter">
+    <div id="deliveryMeter" hidden>
+      <p id="deliveryText"></p>
+      <div class="meter"><span id="deliveryBar"></span></div>
+    </div>
+    <div id="cartSubtotal">Subtotal: <span id="subtotalAmount">R0.00</span></div>
+    <button type="button" id="checkoutBtn">CHECKOUT</button>
+    <button type="button" id="clearCartBtn">Clear basket</button>
+  </div>
+</aside>
+
+<button type="button" id="toTop" aria-label="Back to top" title="Back to top"><i class="fa fa-chevron-up" aria-hidden="true"></i></button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="Home.js"></script>
+</body>
+</html>

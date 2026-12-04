@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DisChem Pharmacy | Patient Login</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+    <div class="scanlines" aria-hidden="true"></div>
+
+    <main id="loginn">
+        <div class="logo-wrap">
+            <img src="DISCHEM.png" id="logoo" alt="DisChem logo">
+        </div>
+
+        <h1>PATIENT PORTAL</h1>
+        <h2>Secure Login</h2>
+
+        <form action="HOME.html" id="loginPage" novalidate>
+
+            <div class="field">
+                <label for="username">USERNAME</label>
+                <input type="text" id="username" name="username" placeholder="Enter your username (153057)" autocomplete="username">
+                <p id="usernnameError" class="error-msg" role="alert"></p>
+            </div>
+
+            <div class="field">
+                <label for="password">PASSWORD</label>
+                <input type="password" id="password" name="password" placeholder="Enter your password (headpbq10)" autocomplete="current-password">
+                <p id="passwordError" class="error-msg" role="alert"></p>
+            </div>
+
+            <p id="loginError" class="error-msg" role="alert"></p>
+
+            <button id="loginBtn" type="submit">
+                <span>LOGIN</span>
+            </button>
+
+            <p id="accountt">Don't have an account? <a href="SIGNUP.html">Sign up now!</a></p>
+        </form>
+
+        <div class="admin-divider" aria-hidden="true"><span>OR</span></div>
+
+        <!-- TEMPORARY: goes straight to the dashboard, no login yet. Add security later. -->
+        <a id="adminLink" href="Admin.html">SIGN IN AS ADMIN</a>
+    </main>
+
+    <script src="index.js"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+/* AIRIT.css - AIR-IT page extras. Uses the Home page theme (Home.css): pharmacy backdrop,
+   cyan bars, green panels, yellow headings. Only AIR-IT-specific parts are styled here. */
+[hidden]{ display:none !important; }
+
+/* black panels, as in DISPENSARY.css */
+:root{ --panel:rgba(0,0,0,0.55); }
+#shopping{ background:rgba(0,0,0,0.55); }
+#how{ margin-top:clamp(18px,3vw,40px); }
+
+#bhodi p{ font-style:normal; }
+.slider{ display:block; }
+.panel{ background-color:var(--panel); }
+.wide{ margin:clamp(16px,2vw,32px) 8px 0; padding:14px clamp(10px,2vw,24px) 22px; background-color:var(--panel); }
+.wide h2,.panel h2{ font-size:clamp(1.1rem,2vw,1.6rem); }
+.sub{ text-align:center; margin:0; color:#fff; font-style:italic; }
+.two{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:24px; align-items:start; color:#fff; }
+.row{ display:flex; flex-wrap:wrap; gap:10px; margin:12px 0; }
+
+/* left stats + hero (same cyan/green blocks as the Home page) */
+.stat{ background:var(--panel); padding:16px; text-align:center; display:flex; flex-direction:column; gap:4px; color:#fff; }
+.stat i{ font-size:1.6rem; color:var(--yellow); }
+.stat b{ font-size:1.5rem; color:var(--yellow); font-family:'Times New Roman',Times,serif; letter-spacing:3px; }
+.stat span{ font-style:italic; }
+.hero-svg{ width:100%; height:auto; display:block; }
+.hero-ring{ fill:none; stroke:var(--cyan); stroke-dasharray:4 8; animation:spin 18s linear infinite; transform-origin:150px 95px; }
+@keyframes spin{ to{ transform:rotate(360deg); } }
+.hero-drone{ color:var(--cyan); animation:hover-bob 2.4s ease-in-out infinite; }
+.hero-cap{ text-align:center; margin:4px 0; font:bold 0.8rem Arial; letter-spacing:2px; color:var(--yellow); }
+
+/* how it works */
+.tabs{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:10px 0; }
+.tabs button{ padding:8px 14px; border-radius:20px; border:2px solid var(--yellow); background:#000; color:#fff; cursor:pointer; font-weight:bold; }
+.tabs button[aria-selected="true"],.tabs button:hover{ background:var(--green); color:#000; }
+#howBody{ text-align:center; padding:8px 12px 14px; line-height:1.5; color:#fff; font-style:italic; }
+#howBody i{ font-size:2rem; color:var(--yellow); display:block; margin-bottom:6px; }
+
+/* form + buttons */
+#addrForm label{ display:block; margin:10px 0 4px; font-weight:bold; }
+#addrForm input,#handover input{ width:100%; padding:10px 14px; border-radius:50px; border:3px solid var(--yellow); background:#dfe5ec; color:#000; font-size:1rem; }
+.neon,.ghost{ padding:11px 18px; border-radius:20px; font-weight:bold; letter-spacing:1px; cursor:pointer; border:2px solid var(--yellow); font-family:Arial; }
+.neon{ background:#000; color:#fff; }
+.neon:hover:not(:disabled){ background:var(--green); color:#000; }
+.neon:disabled{ opacity:0.45; cursor:not-allowed; }
+.ghost{ background:transparent; color:#fff; }
+.ghost:hover{ background:rgba(0,0,0,0.5); }
+.ghost.danger{ border-color:#ff6b6b; color:#ffd0d0; }
+.big{ width:100%; padding:16px; }
+.msg{ min-height:2.6em; color:#fff; }
+.msg.ok{ color:var(--yellow); font-weight:bold; } .msg.bad{ color:#ffd0d0; font-weight:bold; }
+
+/* maps */
+#covMap,#trkMap{ width:100%; max-width:460px; height:auto; justify-self:center; background:#0d1f14; border:2px solid var(--yellow); }
+.ring{ fill:none; stroke:rgba(255,255,255,0.25); }
+.ring-edge{ fill:rgba(19,235,247,0.1); stroke:var(--cyan); stroke-width:2; stroke-dasharray:6 6; }
+.route{ stroke:var(--yellow); stroke-width:2; stroke-dasharray:6 6; fill:none; }
+.hub{ fill:var(--green); } .hub-pulse{ fill:none; stroke:var(--green); animation:pulse 2s ease-out infinite; }
+@keyframes pulse{ from{ r:6; opacity:1; } to{ r:26; opacity:0; } }
+.pin{ fill:red; }
+.map-t{ fill:#fff; font:bold 11px Arial; }
+.mapdrone{ color:var(--cyan); }
+
+/* products (same cards as Home promotions) */
+#airGrid .product-img{ background:#fff; display:flex; align-items:center; justify-content:center; font-size:3rem; color:var(--clinic-green); }
+.chip-note{ color:#fff; }
+#chips .search-chip{ background:#fff; }
+
+/* review */
+.rev-list .rv{ display:flex; justify-content:space-between; gap:10px; padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.3); }
+.paywrap{ margin-top:12px; } .paywrap .meter{ height:10px; border-radius:6px; background:rgba(0,0,0,0.4); }
+#payBar{ background:var(--green); } #payBar.over{ background:red; }
+.tot{ line-height:1.8; }
+.checks{ list-style:none; padding:0; margin:0 0 14px; }
+.checks li{ padding:7px 0 7px 30px; position:relative; color:#ddd; }
+.checks li::before{ content:"\2715"; position:absolute; left:6px; color:#ffb3b3; }
+.checks li.ok{ color:#fff; font-weight:bold; } .checks li.ok::before{ content:"\2713"; color:var(--yellow); }
+
+/* tracking */
+.eta{ font:bold clamp(1.4rem,3vw,2rem) 'Times New Roman',Times,serif; color:var(--yellow); letter-spacing:3px; margin:6px 0; }
+.steps{ list-style:none; padding:0; margin:10px 0; }
+.steps li{ position:relative; padding:6px 0 10px 34px; color:#cfd; opacity:0.7; }
+.steps li::before{ content:""; position:absolute; left:6px; top:8px; width:14px; height:14px; border-radius:50%; border:2px solid #fff; background:transparent; }
+.steps li::after{ content:""; position:absolute; left:12px; top:24px; bottom:-6px; width:2px; background:rgba(255,255,255,0.4); }
+.steps li:last-child::after{ display:none; }
+.steps li.done{ opacity:1; } .steps li.done::before{ background:var(--green); border-color:var(--green); }
+.steps li.now{ opacity:1; color:var(--yellow); font-weight:bold; } .steps li.now::before{ background:var(--yellow); border-color:var(--yellow); animation:pulseDot 1.2s infinite; }
+@keyframes pulseDot{ 50%{ box-shadow:0 0 0 7px rgba(255,255,0,0.3); } }
+.telemetry{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; text-align:center; margin:10px 0; }
+.telemetry div{ background:rgba(0,0,0,0.5); border-radius:10px; padding:8px 4px; }
+.telemetry small{ display:block; font-size:0.65rem; color:#ddd; } .telemetry b{ font-size:0.95rem; }
+.pin b{ font:bold 1.4rem Arial; letter-spacing:6px; color:var(--yellow); margin-left:6px; }
+details{ border-bottom:1px solid rgba(255,255,255,0.3); padding:10px 4px; color:#fff; }
+summary{ cursor:pointer; font-weight:bold; color:var(--yellow); }
+details p{ margin:8px 0 0; line-height:1.5; font-style:italic; }
+
+@media (max-width:900px){
+    .two{ grid-template-columns:minmax(0,1fr); }
+    .col-rewards .stat{ flex:1 1 0; }
+}
+@media (max-width:480px){
+    .telemetry{ grid-template-columns:repeat(2,1fr); }
+    .neon,.ghost{ flex:1 1 100%; }
+}
