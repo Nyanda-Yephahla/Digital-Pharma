@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Dis-Chem Online | Book for Collection</title>
+  <meta name="description" content="Order over-the-counter and repeat medicine online, pick a 10-minute collection slot and pay in store.">
+
+  <link rel="stylesheet" href="Home.css">
+  <link rel="stylesheet" href="COLLECTION.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+<!-- AIR-IT drone icon (reused in the header and the AIR-IT card) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="airitDrone" viewBox="0 0 64 64">
+    <g fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round">
+      <circle cx="11" cy="11" r="8.5"/><circle cx="53" cy="11" r="8.5"/>
+      <circle cx="11" cy="53" r="8.5"/><circle cx="53" cy="53" r="8.5"/>
+      <path d="M24 24 17 17M40 24l7-7M24 40l-7 7M40 40l7 7"/>
+    </g>
+    <rect x="21" y="21" width="22" height="22" rx="7" fill="currentColor"/>
+  </symbol>
+</svg>
+<a class="skip-link" href="#content">Skip to main content</a>
+
+<div id="main">
+
+  <header id="topbar">
+
+    <div id="search" role="search">
+      <form id="searchForm" autocomplete="off">
+        <label class="sr-only" for="google">Search medicine on this page</label>
+        <input type="search" name="search" id="google" placeholder="Search medicine" enterkeyhint="search">
+        <button type="submit" id="searchBtn" aria-label="Search"><i class="fa fa-search" aria-hidden="true"></i></button>
+      </form>
+    </div>
+
+    <div id="logo">
+      <a href="Home.html" aria-label="Dis-Chem Pharmacies home">
+        <img src="DISCHEM.png" id="logoo" alt="Dis-Chem Pharmacies">
+      </a>
+    </div>
+
+    <a href="#order" id="book">MY COLLECTION ORDER</a>
+
+    <div id="userdetails">
+      <a href="AIRIT.html" id="airitLink" title="AIR-IT drone delivery" aria-label="AIR-IT drone delivery">
+        <svg class="airit-icon" aria-hidden="true" focusable="false"><use href="#airitDrone"/></svg>
+      </a>
+      <a href="#order" id="cartToggle" title="View my collection order" aria-label="View my collection order">
+        <i class="fa fa-shopping-cart" aria-hidden="true"></i>
+        <span id="cartCount">0</span>
+      </a>
+      <a href="index.html" id="logoutLink" title="Log out" aria-label="Log out">
+        <i class="fa fa-right-from-bracket" aria-hidden="true"></i>
+      </a>
+      <a href="Home.html" id="homeLink" title="Home" aria-label="Home">
+        <i class="fa fa-home" aria-hidden="true"></i>
+      </a>
+    </div>
+
+  </header>
+
+  <nav id="navbar" aria-label="Main navigation">
+    <button type="button" id="navToggle" aria-expanded="false" aria-controls="navList">
+      <i class="fa fa-bars" aria-hidden="true"></i> MENU
+    </button>
+
+    <ul id="navList" class="nav-list">
+      <li class="has-sub">
+        <a href="VITAMINS.html">VITAMINS</a>
+        <ul class="submenu">
+          <li><a href="VITAMINS.html#general">GENERAL</a></li>
+          <li><a href="VITAMINS.html#male">MALE VITS</a></li>
+          <li><a href="VITAMINS.html#female">FEMALE VITS</a></li>
+          <li><a href="VITAMINS.html#probiotics">PROBIOTICS</a></li>
+          <li><a href="VITAMINS.html#prenatal">PRENATAL</a></li>
+        </ul>
+      </li>
+      <li class="has-sub">
+        <a href="SPORTS.html">SPORTS</a>
+        <ul class="submenu">
+          <li><a href="SPORTS.html#proteins">PROTEINS</a></li>
+          <li><a href="SPORTS.html#supplements">SUPPLEMENTS</a></li>
+          <li><a href="SPORTS.html#gears">GEARS</a></li>
+          <li><a href="SPORTS.html#drinks">SPORT DRINKS</a></li>
+        </ul>
+      </li>
+      <li class="has-sub">
+        <a href="BABY.html">BABY</a>
+        <ul class="submenu">
+          <li><a href="BABY.html#food">FOOD</a></li>
+          <li><a href="BABY.html#clothes">CLOTHES</a></li>
+          <li><a href="BABY.html#accessories">ACCESSORIES</a></li>
+          <li><a href="BABY.html#cosmetics">COSMETICS</a></li>
+        </ul>
+      </li>
+      <li><a href="FOOD.html">FOOD</a></li>
+      <li><a href="OTC.html">OTC</a></li>
+      <li><a href="DISPENSARY.html">DISPENSARY</a></li>
+      <li class="no-index"><a href="AIRIT.html" class="nav-airit">AIR-IT<span class="nav-badge">NEW</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- INTRO: how collection works -->
+  <section id="collectIntro" aria-labelledby="collectTitle">
+    <h1 id="collectTitle">BOOK FOR COLLECTION</h1>
+    <ol class="steps">
+      <li><span class="step-no">1</span><strong>Choose your medicine</strong><br>Over-the-counter or repeat medicine.</li>
+      <li><span class="step-no">2</span><strong>Finalise your order</strong><br>Pick a 10-minute collection slot.</li>
+      <li><span class="step-no">3</span><strong>Collect and pay in store</strong><br>Pay at the collection counter once you are happy.</li>
+    </ol>
+  </section>
+
+  <!-- COLUMN LAYOUT -->
+  <main id="content" class="layout">
+
+    <!-- Left: Maria -->
+    <aside class="col-rewards" aria-label="Chat with Maria, the pharmacist">
+      <div id="mariaCard">
+        <div class="maria-photo-wrap">
+          <img src="Her.jpg" id="mariaPhoto" alt="Maria, the AI pharmacist">
+          <span class="maria-online" aria-hidden="true"></span>
+        </div>
+        <h2>MARIA</h2>
+        <p class="maria-role">HEAD PBQ &bull; Online</p>
+        <p class="maria-desc">Not sure what to take? Chat to Maria. She can recommend a product and add it to your order.</p>
+        <button type="button" id="mariaOpenBtn"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> CHAT WITH MARIA</button>
+      </div>
+    </aside>
+
+    <!-- Centre: product lists -->
+    <div class="col-main">
+
+      <section id="otcSection" class="collect-section" aria-labelledby="otcTitle">
+        <h2 id="otcTitle">OVER THE COUNTER</h2>
+        <p class="section-note">Schedule 0-2 medicine. No script needed.</p>
+        <div class="chips" id="otcChips" role="group" aria-label="Filter by category"></div>
+        <div class="otc-grid" id="otcGrid"></div>
+        <p class="empty-note is-hidden" id="otcEmpty">No over-the-counter products match your search.</p>
+      </section>
+
+      <section id="repeatSection" class="collect-section" aria-labelledby="repeatTitle">
+        <h2 id="repeatTitle">REPEAT MEDICINE</h2>
+        <p class="section-note">Chronic medicine on a valid repeat script. The pharmacist checks your script before handing it over. Strength and quantity are as on your script.</p>
+        <div class="otc-grid" id="repeatGrid"></div>
+        <p class="empty-note is-hidden" id="repeatEmpty">No repeat medicine matches your search.</p>
+      </section>
+
+    </div>
+
+    <!-- Right: collection order -->
+    <aside id="orderPanel" aria-labelledby="orderTitle">
+      <div id="order" class="order-anchor"></div>
+      <h2 id="orderTitle">YOUR COLLECTION ORDER</h2>
+      <div id="orderItems"></div>
+
+      <div id="orderTotals" hidden>
+        <div class="order-total">Estimated total: <span id="orderTotal">R0.00</span></div>
+        <p class="order-note" id="repeatPriceNote" hidden>Repeat medicine is priced by the pharmacist.</p>
+      </div>
+
+      <label id="repeatConfirm" class="repeat-confirm" hidden>
+        <input type="checkbox" id="repeatCheck">
+        <span>I have a valid repeat script for my repeat medicine. The pharmacist will check it before handing it over.</span>
+      </label>
+
+      <button type="button" id="finaliseBtn" disabled>FINALISE ORDER</button>
+      <button type="button" id="clearOrderBtn" hidden>Clear order</button>
+      <p class="order-note"><i class="fa fa-store" aria-hidden="true"></i> No online payment. You pay in store at the collection counter, once you are satisfied with your order.</p>
+      <p class="order-note">Prices are samples for this demo.</p>
+
+      <div id="myCollections" aria-live="polite"></div>
+    </aside>
+
+  </main>
+
+  <footer id="siteFooter">
+    <nav aria-label="Footer">
+      <a href="VITAMINS.html">Vitamins</a>
+      <a href="SPORTS.html">Sports</a>
+      <a href="BABY.html">Baby</a>
+      <a href="FOOD.html">Food</a>
+      <a href="OTC.html">OTC</a>
+      <a href="DISPENSARY.html">Dispensary</a>
+      <a href="AIRIT.html">AIR-IT</a>
+    </nav>
+    <p>&copy; <span id="year">2026</span> Dis-Chem Online</p>
+  </footer>
+
+</div>
+
+<!--  PICK A COLLECTION SLOT (modal) -->
+<div id="pickupOverlay"></div>
+<div id="pickup" role="dialog" aria-modal="true" aria-labelledby="pickupTitle">
+  <button type="button" class="pk-close-btn" id="pkCloseBtn" aria-label="Close collection calendar">
+    <i class="fas fa-times" aria-hidden="true"></i>
+  </button>
+  <h2 id="pickupTitle">CHOOSE YOUR COLLECTION TIME</h2>
+
+  <div class="pk-calendar-wrap" id="pkWrap">
+    <div class="pk-calendar">
+      <div class="pk-cal-header">
+        <i class="fas fa-angle-left" id="pkPrev" role="button" tabindex="0" aria-label="Previous month"></i>
+        <div class="pk-cal-title" id="pkMonthYear" aria-live="polite">Month Year</div>
+        <i class="fas fa-angle-right" id="pkNext" role="button" tabindex="0" aria-label="Next month"></i>
+      </div>
+      <div class="pk-weekdays">
+        <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+      </div>
+      <div class="pk-days" id="pkDays"></div>
+      <button type="button" class="pk-today-btn" id="pkTodayBtn">Today</button>
+      <p class="pk-legend">Red days are fully booked. Sundays are closed.</p>
+    </div>
+
+    <div class="pk-booking-panel">
+      <h3 id="pkSelectedDate">Select a date</h3>
+      <p class="pk-hint">Each collection slot is 10 minutes. Grey slots are already booked.</p>
+
+      <div class="pk-slots" id="pkSlots"></div>
+      <p class="pk-slot-summary" id="pkSlotSummary" aria-live="polite"></p>
+
+      <form id="pkForm" class="pk-booking-form">
+        <input type="text" id="pkName" placeholder="Full Name" autocomplete="name" required>
+        <input type="tel" id="pkPhone" placeholder="Phone Number" autocomplete="tel" inputmode="tel" pattern="[0-9+\s\(\)\-]{9,16}" title="Enter a valid phone number" required>
+        <input type="email" id="pkEmail" placeholder="Email" autocomplete="email" required>
+        <button type="submit" class="pk-book-btn" id="pkConfirmBtn" disabled>CONFIRM ORDER</button>
+      </form>
+      <p class="pk-error" id="pkError" role="alert"></p>
+    </div>
+  </div>
+
+  <div class="pk-done" id="pkDone" hidden></div>
+</div>
+
+<!--  CHAT WITH MARIA (popup)  -->
+<div id="mariaChat" role="dialog" aria-label="Chat with Maria, the pharmacist" aria-hidden="true">
+  <div class="chat-header">
+    <img src="Her.jpg" alt="" class="chat-avatar">
+    <div class="chat-title">
+      <strong>Maria</strong>
+      <span>Pharmacist &bull; online</span>
+    </div>
+    <button type="button" id="mariaCloseBtn" aria-label="Close chat"><i class="fa fa-times" aria-hidden="true"></i></button>
+  </div>
+  <div id="chatMessages" aria-live="polite"></div>
+  <div id="chatQuick"></div>
+  <form id="chatForm" autocomplete="off">
+    <input type="text" id="chatInput" placeholder="Type your symptoms or question" aria-label="Type your message">
+    <button type="submit" id="chatSend" aria-label="Send"><i class="fa fa-paper-plane" aria-hidden="true"></i></button>
+  </form>
+  <p class="chat-note">Maria is an AI and gives general advice only. She is not a replacement for a doctor.</p>
+</div>
+
+
+<button type="button" id="toTop" aria-label="Back to top" title="Back to top"><i class="fa fa-chevron-up" aria-hidden="true"></i></button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="COLLECTION.js"></script>
+<script src="maria.js"></script>
+</body>
+</html>

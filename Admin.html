@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Dis-Chem Online | Admin Dashboard</title>
+  <meta name="description" content="Dis-Chem Online admin dashboard: total sales, total orders, top performing department, top selling products and VIP customers.">
+
+  <link rel="stylesheet" href="Admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+<a class="skip-link" href="#content">Skip to dashboard</a>
+
+<div id="main">
+
+  <!-- HEADER (same as the other pages) -->
+  <header id="topbar">
+
+    <div id="search" role="search">
+      <form id="searchForm" autocomplete="off">
+        <label class="sr-only" for="google">Filter products and customers</label>
+        <input type="search" name="search" id="google" placeholder="Filter products / customers" enterkeyhint="search">
+        <button type="submit" id="searchBtn" aria-label="Search"><i class="fa fa-search" aria-hidden="true"></i></button>
+      </form>
+    </div>
+
+    <div id="logo">
+      <a href="Home.html" aria-label="Dis-Chem Pharmacies home">
+        <img src="DISCHEM.png" id="logoo" alt="Dis-Chem Pharmacies">
+      </a>
+    </div>
+
+    <button type="button" id="book">EXPORT REPORT</button>
+
+    <div id="userdetails">
+      <a href="#" id="refreshLink" title="Refresh dashboard" aria-label="Refresh dashboard">
+        <i class="fa fa-rotate" aria-hidden="true"></i>
+      </a>
+      <a href="index.html" id="logoutLink" title="Log out" aria-label="Log out">
+        <i class="fa fa-right-from-bracket" aria-hidden="true"></i>
+      </a>
+      <a href="Home.html" id="homeLink" title="Back to store" aria-label="Back to store">
+        <i class="fa fa-home" aria-hidden="true"></i>
+      </a>
+    </div>
+
+  </header>
+
+  <!-- NAVIGATION -->
+  <nav id="navbar" aria-label="Main navigation">
+    <button type="button" id="navToggle" aria-expanded="false" aria-controls="navList">
+      <i class="fa fa-bars" aria-hidden="true"></i> MENU
+    </button>
+
+    <ul id="navList" class="nav-list">
+      <li class="current"><a href="#content" aria-current="page">DASHBOARD</a></li>
+      <li><a href="#kpis">SALES</a></li>
+      <li><a href="#products">PRODUCTS</a></li>
+      <li><a href="#departments">DEPARTMENTS</a></li>
+      <li><a href="#vip">CUSTOMERS</a></li>
+      <li><a href="Home.html">STORE</a></li>
+    </ul>
+  </nav>
+
+  <main id="content">
+
+    <!-- Welcome + time range -->
+    <section id="bhodi" class="panel">
+      <h1>ADMIN DASHBOARD</h1>
+      <p>Live view of how the pharmacy is trading.</p>
+
+      <div class="toolbar">
+        <div class="range" role="group" aria-label="Time range">
+          <button type="button" class="range-btn" data-days="7" aria-pressed="false">7 DAYS</button>
+          <button type="button" class="range-btn" data-days="30" aria-pressed="true">30 DAYS</button>
+          <button type="button" class="range-btn" data-days="90" aria-pressed="false">90 DAYS</button>
+          <button type="button" class="range-btn" data-days="0" aria-pressed="false">ALL TIME</button>
+        </div>
+        <div class="status">
+          <span class="pulse" aria-hidden="true"></span>
+          <span id="dataBadge">LOADING</span>
+          <span id="updatedAt" class="muted"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- KPI cards -->
+    <section id="kpis" class="kpi-grid" aria-label="Key figures" aria-live="polite">
+
+      <article class="panel kpi">
+        <h2><i class="fa fa-sack-dollar" aria-hidden="true"></i> TOTAL SALES</h2>
+        <div class="kpi-value" id="kpiSales">R0.00</div>
+        <div class="delta" id="kpiSalesDelta"></div>
+        <svg id="sparkline" class="spark" viewBox="0 0 120 36" preserveAspectRatio="none" role="img" aria-label="Sales trend for the selected period"></svg>
+      </article>
+
+      <article class="panel kpi">
+        <h2><i class="fa fa-receipt" aria-hidden="true"></i> TOTAL ORDERS</h2>
+        <div class="kpi-value" id="kpiOrders">0</div>
+        <div class="delta" id="kpiOrdersDelta"></div>
+        <p class="kpi-note" id="kpiAvg">Average basket: R0.00</p>
+      </article>
+
+      <article class="panel kpi">
+        <h2><i class="fa fa-trophy" aria-hidden="true"></i> TOP DEPARTMENT</h2>
+        <div class="kpi-value kpi-text" id="kpiDept">-</div>
+        <div class="delta up" id="kpiDeptShare"></div>
+        <p class="kpi-note" id="kpiDeptSales">Sales: R0.00</p>
+      </article>
+
+      <article class="panel kpi">
+        <h2><i class="fa fa-crown" aria-hidden="true"></i> VIP CUSTOMERS</h2>
+        <div class="kpi-value" id="kpiVip">R0.00</div>
+        <div class="delta up" id="kpiVipShare"></div>
+        <p class="kpi-note" id="kpiVipTop">Top spender: -</p>
+      </article>
+
+    </section>
+
+    <!-- Products + departments -->
+    <div class="two-col">
+
+      <section id="products" class="panel" aria-labelledby="productsTitle">
+        <h2 id="productsTitle" class="section-title">TOP SELLING PRODUCTS</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col" class="rank-col">#</th>
+                <th scope="col">Product name</th>
+                <th scope="col" class="num">Units sold</th>
+                <th scope="col" class="num">Total revenue</th>
+              </tr>
+            </thead>
+            <tbody id="productsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="departments" class="panel" aria-labelledby="deptTitle">
+        <h2 id="deptTitle" class="section-title">TOP PERFORMING DEPARTMENT</h2>
+
+        <div class="donut-wrap">
+          <div class="donut" id="donut" role="img" aria-label="Share of sales by department">
+            <div class="donut-hole">
+              <strong id="donutTop">-</strong>
+              <span id="donutPct"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Department name</th>
+                <th scope="col" class="num">Total sales</th>
+                <th scope="col" class="num">% of total sales</th>
+              </tr>
+            </thead>
+            <tbody id="deptBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- VIP customers -->
+    <section id="vip" class="panel" aria-labelledby="vipTitle">
+      <h2 id="vipTitle" class="section-title">VIP CUSTOMERS</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col" class="rank-col">#</th>
+              <th scope="col">Customer name</th>
+              <th scope="col" class="num">Total spent</th>
+              <th scope="col" class="num">Total orders</th>
+              <th scope="col" class="num">Last order</th>
+            </tr>
+          </thead>
+          <tbody id="vipBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="siteFooter">
+    <nav aria-label="Footer">
+      <a href="#kpis">Sales</a>
+      <a href="#products">Products</a>
+      <a href="#departments">Departments</a>
+      <a href="#vip">Customers</a>
+      <a href="Home.html">Store</a>
+    </nav>
+    <p>&copy; <span id="year">2026</span> Dis-Chem Online &middot; Admin</p>
+  </footer>
+
+</div>
+
+<button type="button" id="toTop" aria-label="Back to top" title="Back to top"><i class="fa fa-chevron-up" aria-hidden="true"></i></button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="Admin.js"></script>
+</body>
+</html>

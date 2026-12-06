@@ -1,0 +1,540 @@
+#clinic :root {
+    --primary-clr: #0cd508;
+  }
+ #clinic * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+  }
+  /* nice scroll bar */
+  #clinic ::-webkit-scrollbar {
+    width: 5px;
+  }
+ #clinic ::-webkit-scrollbar-track {
+    background: #ebebeb;
+    border-radius: 50px;
+  }
+  #clinic ::-webkit-scrollbar-thumb {
+    background: var(--primary-clr);
+    border-radius: 50px;
+  }
+ #clinic body {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 30px;
+    background-color: #ffffff;
+  }
+    
+  #clinic .container {
+    position: relative;
+    width: 750px;
+    min-height:850px;
+    margin: 0 auto;
+    padding: 5px;
+    color: #ffffff;
+    display: flex;
+    float:left;
+    border-radius: 10px;
+    background-color: #109121;
+  }
+  #clinic .left {
+    width: 60%;
+    padding: 20px;
+  }
+ #clinic .calendar {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    color: #878895;
+    border-radius: 5px;
+    background-color: #fff;
+  }
+  /* set after behind the main element */
+  #clinic .calendar::before,
+  #clinic .calendar::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 100%;
+    width: 12px;
+    height: 97%;
+    border-radius: 0 5px 5px 0;
+    background-color: #d3d4d6d7;
+    transform: translateY(-50%);
+  }
+  #clinic .calendar::before {
+    height: 94%;
+    left: calc(100% + 12px);
+    background-color: rgb(153, 153, 153);
+  }
+  #clinic .calendar .month {
+    width: 100%;
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 50px;
+    font-size: 1.2rem;
+    font-weight: 500;
+    text-transform: capitalize;
+  }
+  #clinic .calendar .month .prev,
+  #clinic .calendar .month .next {
+    cursor: pointer;
+  }
+ #clinic .calendar .month .prev:hover,
+  #clinic .calendar .month .next:hover {
+    color: var(--primary-clr);
+    background-color:#1aec41
+  }
+  #clinic .calendar .weekdays {
+    width: 100%;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    font-size: 1rem;
+    font-weight: 500;
+    text-transform: capitalize;
+  }
+  #clinic .weekdays div {
+    width: 14.28%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #clinic .calendar .days {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding: 0 20px;
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 20px;
+  }
+  #clinic .calendar .days .day {
+    width: 14.28%;
+    height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--primary-clr);
+    border: 1px solid #f5f5f5;
+  }
+ #clinic .calendar .days .day:nth-child(7n + 1) {
+    border-left: 2px solid #f5f5f5;
+  }
+  #clinic .calendar .days .day:nth-child(7n) {
+    border-right: 2px solid #f5f5f5;
+  }
+  #clinic .calendar .days .day:nth-child(-n + 7) {
+    border-top: 2px solid #f5f5f5;
+  }
+  #clinic .calendar .days .day:nth-child(n + 29) {
+    border-bottom: 2px solid #f5f5f5;
+  }
+  
+  #clinic .calendar .days .day:not(.prev-date, .next-date):hover {
+    color: #23df12;
+    background-color: var(--primary-clr);
+  }
+  #clinic .calendar .days .prev-date,
+  #clinic .calendar .days .next-date {
+    color: #b3b3b3;
+  }
+  #clinic .calendar .days .active {
+    position: relative;
+    font-size: 2rem;
+    color: #32de18;
+    background-color: var(--primary-clr);
+  }
+  #clinic .calendar .days .active::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    box-shadow: 0 0 10px 2px var(--primary-clr);
+  }
+  #clinic .calendar .days .today {
+    font-size: 2rem;
+  }
+  #clinic .calendar .days .event {
+    position: relative;
+  }
+  #clinic .calendar .days .event::after {
+    content: "";
+    position: absolute;
+    bottom: 10%;
+    left: 50%;
+    width: 75%;
+    height: 6px;
+    border-radius: 30px;
+    transform: translateX(-50%);
+    background-color: var(--primary-clr);
+  }
+  #clinic .calendar .days .day:hover.event::after {
+    background-color: #ffffff;
+  }
+  #clinic .calendar .days .active.event::after {
+    background-color: #b82121;
+    bottom: 20%;
+  }
+  #clinic .calendar .days .active.event {
+    padding-bottom: 10px;
+  }
+  #clinic .calendar .goto-today {
+    width: 100%;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    padding: 0 20px;
+    margin-bottom: 20px;
+    color: var(--primary-clr);
+  }
+  #clinic .calendar .goto-today .goto {
+    display: flex;
+    align-items: center;
+    border-radius: 5px;
+    overflow: hidden;
+    border: 1px solid var(--primary-clr);
+  }
+  #clinic .calendar .goto-today .goto input {
+    width: 100%;
+    height: 30px;
+    outline: none;
+    border: none;
+    border-radius: 5px;
+    padding: 0 20px;
+    color: var(--primary-clr);
+    border-radius: 5px;
+  }
+  #clinic .calendar .goto-today button {
+    padding: 5px 10px;
+    border: 1px solid var(--primary-clr);
+    border-radius: 5px;
+    background-color: transparent;
+    cursor: pointer;
+    color: var(--primary-clr);
+  }
+  #clinic .calendar .goto-today button:hover {
+    color: #1cc913;
+    background-color: var(--primary-clr);
+  }
+  #clinic .calendar .goto-today .goto button {
+    border: none;
+    border-left: 1px solid var(--primary-clr);
+    border-radius: 0;
+  }
+  #clinic .container .right {
+    position: relative;
+    width: 40%;
+    min-height: 100%;
+    padding: 20px 0;
+  }
+  
+  #clinic .right .today-date {
+    width: 100%;
+    height: 50px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    padding-left: 70px;
+    margin-top: 50px;
+    margin-bottom: 20px;
+    text-transform: capitalize;
+  }
+  #clinic .right .today-date .event-day {
+    font-size: 2rem;
+    font-weight: 500;
+  }
+  #clinic .right .today-date .event-date {
+    font-size: 1rem;
+    font-weight: 400;
+    color: #878895;
+  }
+  #clinic .events {
+    width: 100%;
+    height: 100%;
+    max-height: 600px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    padding-left: 4px;
+  }
+  #clinic .events .event {
+    position: relative;
+    width: 95%;
+    min-height: 70px;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    gap: 5px;
+    padding: 0 20px;
+    padding-left: 50px;
+    color: #ffffff;
+    background: linear-gradient(90deg, #3f4458, transparent);
+    cursor: pointer;
+  }
+  /* even event */
+  #clinic .events .event:nth-child(even) {
+    background: transparent;
+  }
+  #clinic .events .event:hover {
+    background: linear-gradient(90deg, var(--primary-clr), transparent);
+  }
+  #clinic .events .event .title {
+    display: flex;
+    align-items: center;
+    pointer-events: none;
+  }
+  #clinic .events .event .title .event-title {
+    font-size: 1rem;
+    font-weight: 400;
+    margin-left: 20px;
+  }
+  #clinic .events .event i {
+    color: var(--primary-clr);
+    font-size: 0.5rem;
+  }
+  #clinic .events .event:hover i {
+    color: #f3efef;
+  }
+  #clinic .events .event .event-time {
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: #d2da38;
+    margin-left: 15px;
+    pointer-events: none;
+  }
+  #clinic .events .event:hover .event-time {
+    color: #f3eded;
+  }
+  /* add tick in event after */
+  #clinic  .events .event::after {
+    content: "✓";
+    position: absolute;
+    top: 50%;
+    right: 0;
+    font-size: 3rem;
+    line-height: 1;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.3;
+    color: var(--primary-clr);
+    transform: translateY(-50%);
+  }
+  #clinic .events .event:hover::after {
+    display: flex;
+  }
+  #clinic .add-event {
+    position: absolute;
+    bottom: 30px;
+    right: 30px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    color: #ffffff;
+    border: 2px solid #ffffff;
+    opacity: 0.5;
+    border-radius: 50%;
+    background-color: transparent;
+    cursor: pointer;
+  }
+  #clinic .add-event:hover {
+    opacity: 1;
+  }
+  #clinic .add-event i {
+    pointer-events: none;
+  }
+  #clinic .events .no-event {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: #878895;
+  }
+  #clinic .add-event-wrapper {
+    position: absolute;
+    bottom: 100px;
+    left: 50%;
+    width: 90%;
+    max-height: 0;
+    overflow: hidden;
+    border-radius: 5px;
+    background-color: #f1f1f1;
+    transform: translateX(-50%);
+    transition: max-height 0.5s ease;
+  }
+  #clinic .add-event-wrapper.active {
+    max-height: 300px;
+  }
+  #clinic .add-event-header {
+    width: 100%;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    color: #373c4f;
+    border-bottom: 1px solid #f5f5f5;
+  }
+  #clinic .add-event-header .close {
+    font-size: 1.5rem;
+    cursor: pointer;
+  }
+  #clinic .add-event-header .close:hover {
+    color: var(--primary-clr);
+  }
+  #clinic .add-event-header .title {
+    font-size: 1.2rem;
+    font-weight: 500;
+  }
+  #clinic .add-event-body {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 20px;
+  }
+  #clinic .add-event-body .add-event-input {
+    width: 100%;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  #clinic .add-event-body .add-event-input input {
+    width: 100%;
+    height: 100%;
+    outline: none;
+    border: none;
+    border-bottom: 1px solid #f5f5f5;
+    padding: 0 10px;
+    font-size: 1rem;
+    font-weight: 400;
+    color: #373c4f;
+  }
+  #clinic .add-event-body .add-event-input input::placeholder {
+    color: #4d4b4b;
+  }
+  #clinic .add-event-body .add-event-input input:focus {
+    border-bottom: 1px solid var(--primary-clr);
+  }
+  #clinic .add-event-body .add-event-input input:focus::placeholder {
+    color: var(--primary-clr);
+  }
+  #clinic .add-event-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  #clinic .add-event-footer .add-event-btn {
+    height: 40px;
+    font-size: 1rem;
+    font-weight: 500;
+    outline: none;
+    border: none;
+    color: #4b4848;
+    background-color: var(--primary-clr);
+    border-radius: 5px;
+    cursor: pointer;
+    padding: 5px 10px;
+    border: 1px solid var(--primary-clr);
+  }
+  #clinic .add-event-footer .add-event-btn:hover {
+    background-color: green;
+    color: var(--primary-clr);
+  }
+  
+  /* media queries */
+  
+  @media screen and (max-width: 1000px) {
+    #clinic body {
+      align-items: flex-start;
+      justify-content: flex-start;
+    }
+    #clinic .container {
+      min-height: 100vh;
+      flex-direction: column;
+      border-radius: 0;
+    }
+    #clinic .container .left {
+      width: 100%;
+      height: 100%;
+      padding: 20px 0;
+    }
+    #clinic .container .right {
+      width: 100%;
+      height: 100%;
+      padding: 20px 0;
+    }
+    #clinic .calendar::before,
+    #clinic .calendar::after {
+      top: 100%;
+      left: 50%;
+      width: 97%;
+      height: 12px;
+      border-radius: 0 0 5px 5px;
+      transform: translateX(-50%);
+    }
+    #clinic .calendar::before {
+      width: 94%;
+      top: calc(100% + 12px);
+    }
+    #clinic .events {
+      padding-bottom: 340px;
+    }
+    #clinic .add-event-wrapper {
+      bottom: 100px;
+    }
+  }
+  @media screen and (max-width: 500px) {
+    #clinic .calendar .month {
+      height: 75px;
+    }
+    #clinic .calendar .weekdays {
+      height: 50px;
+    }
+    #clinic .calendar .days .day {
+      height: 40px;
+      font-size: 0.8rem;
+    }
+    #clinic .calendar .days .day.active,
+    #clinic .calendar .days .day.today {
+      font-size: 1rem;
+    }
+    #clinic .right .today-date {
+      padding: 20px;
+    }
+  }
+  

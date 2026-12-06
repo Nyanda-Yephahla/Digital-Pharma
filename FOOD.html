@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Food | Dis-Chem Online</title>
+  <link rel="stylesheet" href="FOOD.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to products</a>
+
+<div id="main">
+
+
+  <header id="topbar">
+    <div id="search" role="search">
+      <form id="searchForm" autocomplete="off">
+        <label class="sr-only" for="google">Search food and drinks</label>
+        <input type="search" name="search" id="google" placeholder="Search food and drinks" enterkeyhint="search">
+        <button type="submit" id="searchBtn" aria-label="Search"><i class="fa fa-search" aria-hidden="true"></i></button>
+      </form>
+    </div>
+
+    <div id="logo">
+      <a href="Home.html" aria-label="Dis-Chem Pharmacies home">
+        <img src="DISCHEM.png" id="logoo" alt="Dis-Chem Pharmacies">
+      </a>
+    </div>
+
+    <div id="userdetails">
+      <a href="#" id="cartToggle" title="Open basket" aria-label="Open basket">
+        <i class="fa fa-shopping-cart" aria-hidden="true"></i>
+        <span id="cartCount">0</span>
+      </a>
+      <a href="#" id="accountLink" title="Account" aria-label="Account"><i class="fa fa-user" aria-hidden="true"></i></a>
+      <a href="Home.html" title="Home" aria-label="Home"><i class="fa fa-home" aria-hidden="true"></i></a>
+    </div>
+  </header>
+
+
+  <nav id="navbar" aria-label="Main navigation">
+    <button type="button" id="navToggle" aria-expanded="false" aria-controls="navList">
+      <i class="fa fa-bars" aria-hidden="true"></i> MENU
+    </button>
+
+    <ul id="navList" class="nav-list">
+      <li class="has-sub">
+        <a href="VITAMINS.html">VITAMINS</a>
+        <ul class="submenu">
+          <li><a href="VITAMINS.html#general">GENERAL</a></li>
+          <li><a href="VITAMINS.html#male">MALE VITS</a></li>
+          <li><a href="VITAMINS.html#female">FEMALE VITS</a></li>
+          <li><a href="VITAMINS.html#probiotics">PROBIOTICS</a></li>
+          <li><a href="VITAMINS.html#prenatal">PRENATAL</a></li>
+        </ul>
+      </li>
+      <li class="has-sub">
+        <a href="SPORTS.html">SPORTS</a>
+        <ul class="submenu">
+          <li><a href="SPORTS.html#proteins">PROTEINS</a></li>
+          <li><a href="SPORTS.html#supplements">SUPPLEMENTS</a></li>
+          <li><a href="SPORTS.html#gears">GEARS</a></li>
+          <li><a href="SPORTS.html#drinks">SPORT DRINKS</a></li>
+        </ul>
+      </li>
+      <li class="has-sub">
+        <a href="BABY.html">BABY</a>
+        <ul class="submenu">
+          <li><a href="BABY.html#food">FOOD</a></li>
+          <li><a href="BABY.html#clothes">CLOTHES</a></li>
+          <li><a href="BABY.html#accessories">ACCESSORIES</a></li>
+          <li><a href="BABY.html#cosmetics">COSMETICS</a></li>
+        </ul>
+      </li>
+      <li class="active"><a href="FOOD.html" aria-current="page">FOOD</a></li>
+      <li><a href="OTC.html">OTC</a></li>
+      <li><a href="DISPENSARY.html">DISPENSARY</a></li>
+    </ul>
+  </nav>
+
+  <main id="content">
+
+    <!-- PAGE HERO -->
+    <section id="otcHero">
+      <h1>HEALTH FOOD &amp; DRINKS</h1>
+      <p>Wholesome snacks, drinks and pantry staples for everyday eating.</p>
+    </section>
+
+    <!-- CATEGORY FILTERS -->
+    <div id="categoryBar" role="group" aria-label="Filter by category">
+      <button type="button" class="catBtn active" data-cat="all" aria-pressed="true">All</button>
+      <button type="button" class="catBtn" data-cat="snacks" aria-pressed="false">Snacks</button>
+      <button type="button" class="catBtn" data-cat="drinks" aria-pressed="false">Drinks</button>
+      <button type="button" class="catBtn" data-cat="breakfast" aria-pressed="false">Breakfast</button>
+      <button type="button" class="catBtn" data-cat="pantry" aria-pressed="false">Pantry</button>
+    </div>
+
+    <div id="listTools">
+      <p id="resultCount" aria-live="polite"></p>
+      <label class="sort-wrap" for="sortSelect">Sort by
+        <select id="sortSelect">
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price: low to high</option>
+          <option value="price-desc">Price: high to low</option>
+          <option value="name">Name: A to Z</option>
+        </select>
+      </label>
+    </div>
+
+    <!-- PRODUCT GRID -->
+    <div id="otcGrid" class="otc-grid">
+      <!-- product cards injected by FOOD.js -->
+    </div>
+
+    <div id="noResults" class="hidden">
+      <p>No products match your search.</p>
+      <button type="button" id="clearSearch">Clear search</button>
+    </div>
+
+  </main>
+
+</div><!-- /#main -->
+
+<div id="footter">
+  <p>&copy; <span id="year">2026</span> Dis-Chem Online &mdash; Your Health, Our Passion.</p>
+</div>
+
+
+<div id="cartOverlay"></div>
+<aside id="cartDrawer" aria-label="Shopping basket" aria-hidden="true">
+  <div id="cartHeader">
+    <h2>YOUR BASKET</h2>
+    <button type="button" id="closeCart" aria-label="Close basket"><i class="fa fa-times" aria-hidden="true"></i></button>
+  </div>
+  <div id="cartItems"><!-- injected --></div>
+  <div id="cartFooter">
+    <div id="deliveryMeter" hidden>
+      <p id="deliveryText"></p>
+      <div class="meter"><span id="deliveryBar"></span></div>
+    </div>
+    <div id="cartSubtotal">Subtotal: <span id="subtotalAmount">R0.00</span></div>
+    <button type="button" id="checkoutBtn">CHECKOUT</button>
+    <button type="button" id="clearCartBtn">Clear basket</button>
+  </div>
+</aside>
+
+<button type="button" id="toTop" aria-label="Back to top" title="Back to top"><i class="fa fa-chevron-up" aria-hidden="true"></i></button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="FOOD.js"></script>
+</body>
+</html>
