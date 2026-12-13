@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DisChem Pharmacy | Patient Login</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+    <div class="scanlines" aria-hidden="true"></div>
+
+    <main id="loginn">
+        <div class="logo-wrap">
+            <img src="DISCHEM.png" id="logoo" alt="DisChem logo">
+        </div>
+
+        <h1>PATIENT PORTAL</h1>
+        <h2>Secure Login</h2>
+
+        <form action="HOME.html" id="loginPage" novalidate>
+
+            <div class="field">
+                <label for="username">USERNAME</label>
+                <input type="text" id="username" name="username" placeholder="Enter your username (153057)" autocomplete="username">
+                <p id="usernnameError" class="error-msg" role="alert"></p>
+            </div>
+
+            <div class="field">
+                <label for="password">PASSWORD</label>
+                <input type="password" id="password" name="password" placeholder="Enter your password (headpbq10)" autocomplete="current-password">
+                <p id="passwordError" class="error-msg" role="alert"></p>
+            </div>
+
+            <p id="loginError" class="error-msg" role="alert"></p>
+
+            <button id="loginBtn" type="submit">
+                <span>LOGIN</span>
+            </button>
+
+            <p id="accountt">Don't have an account? <a href="SIGNUP.html">Sign up now!</a></p>
+        </form>
+
+        <div class="admin-divider" aria-hidden="true"><span>OR</span></div>
+
+        <!-- TEMPORARY: goes straight to the dashboard, no login yet. Add security later. -->
+        <a id="adminLink" href="Admin.html">SIGN IN AS ADMIN</a>
+
+        <!-- FOR RECRUITERS: downloadable project document. Keep SDLC_DIGITAL_PHARM.pdf in the same folder as this page. -->
+        <div class="admin-divider" aria-hidden="true"><span>FOR RECRUITERS</span></div>
+
+        <a id="sdlcLink" class="sdlc-card" href="SDLC_DIGITAL_PHARM.pdf" download="SDLC_DIGITAL_PHARM.pdf"
+           aria-label="Download the SDLC Digital-Pharm project document (PDF, 64 pages, 5.6 MB)">
+            <span class="sdlc-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/>
+                    <path d="M14 3v5h5"/>
+                    <path d="M9 13h6M9 17h4"/>
+                </svg>
+            </span>
+            <span class="sdlc-text">
+                <span class="sdlc-tag">SYSTEMS ANALYSIS PORTFOLIO</span>
+                <span class="sdlc-title">SDLC DIGITAL-PHARM</span>
+                <span class="sdlc-meta">PDF &middot; 64 pages &middot; 5.6 MB</span>
+            </span>
+            <span class="sdlc-action" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 4v11"/>
+                    <path d="m7 11 5 5 5-5"/>
+                    <path d="M5 20h14"/>
+                </svg>
+                <span>DOWNLOAD</span>
+            </span>
+        </a>
+    </main>
+
+    <script src="index.js"></script>
+</body>
+</html>

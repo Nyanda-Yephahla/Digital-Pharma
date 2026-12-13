@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DisChem Pharmacy | Patient Sign Up</title>
+    <link rel="stylesheet" href="SIGNUP.css">
+</head>
+<body>
+
+    <div class="scanlines" aria-hidden="true"></div>
+
+    <main id="signn">
+        <div class="logo-wrap">
+            <img src="DISCHEM.png" id="logoo" alt="DisChem logo">
+        </div>
+
+        <h1>PATIENT PORTAL</h1>
+        <h2>Create Your Account</h2>
+
+        <form id="signUpPage" novalidate>
+
+            <div class="field">
+                <label for="firstname">FIRST NAME</label>
+                <input type="text" id="firstname" name="firstname" placeholder="Enter your first name" autocomplete="given-name">
+                <p id="firstnameError" class="error-msg" role="alert"></p>
+            </div>
+
+            <div class="field">
+                <label for="lastname">LAST NAME</label>
+                <input type="text" id="lastname" name="lastname" placeholder="Enter your last name" autocomplete="family-name">
+                <p id="lastnameError" class="error-msg" role="alert"></p>
+            </div>
+
+            <div class="field">
+                <label for="email">EMAIL ADDRESS</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email address" autocomplete="email">
+                <p id="emailError" class="error-msg" role="alert"></p>
+            </div>
+
+            <div class="field">
+                <label for="cell">CELL NUMBER</label>
+                <input type="tel" id="cell" name="cell" placeholder="Enter your cell number" autocomplete="tel">
+                <p id="cellError" class="error-msg" role="alert"></p>
+            </div>
+
+            <div class="field">
+                <label for="password">PASSWORD</label>
+                <input type="password" id="password" name="password" placeholder="Enter your password" autocomplete="new-password">
+                <p id="passwordError" class="error-msg" role="alert"></p>
+            </div>
+
+            <div class="field">
+                <label for="confirmpassword">CONFIRM PASSWORD</label>
+                <input type="password" id="confirmpassword" name="confirmpassword" placeholder="Confirm your password" autocomplete="new-password">
+                <p id="confirmpassError" class="error-msg" role="alert"></p>
+            </div>
+
+            <p id="signUpError" class="error-msg" role="alert"></p>
+
+            <button id="signUpBtn" type="submit">
+                <span>SIGN UP</span>
+            </button>
+
+            <p id="accountt">Already have an account? <a href="index.html">Login here!</a></p>
+        </form>
+    </main>
+
+    <script src="SIGNUP.js"></script>
+</body>
+</html>
